@@ -1,36 +1,108 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import { Button } from '@/components/ui/button'
+import { useState } from 'react';
+import './App.css';
+import { Sidebar } from '@/components/Sidebar';
+import { TopBar } from '@/components/TopBar';
+import { PremissasGerais } from '@/pages/PremissasGerais';
+import { Cadastro } from '@/pages/Cadastro';
+import { ControleVendas } from '@/pages/ControleVendas';
+import { RelatoriosGerais } from '@/pages/RelatoriosGerais';
+import { RelatoriosEspecificos } from '@/pages/RelatoriosEspecificos';
+import { Dashboard } from '@/pages/Dashboard';
+import { Instrucoes } from '@/pages/Instrucoes';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activeSection, setActiveSection] = useState('premissas');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const renderContent = () => {
+    switch (activeSection) {
+      case 'premissas':
+        return <PremissasGerais />;
+      case 'cadastro':
+        return <Cadastro />;
+      case 'vendas':
+        return <ControleVendas />;
+      case 'relatorios':
+        return <RelatoriosGerais />;
+      case 'relatorios-especificos':
+        return <RelatoriosEspecificos />;
+      case 'dashboard':
+        return <Dashboard />;
+      case 'instrucoes':
+        return <Instrucoes />;
+      default:
+        return <PremissasGerais />;
+    }
+  };
 
   return (
-    <>
-      <div className="flex justify-center space-x-4">
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="h-24 p-4 transition-all hover:drop-shadow-lg" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="h-24 p-4 transition-all hover:drop-shadow-lg animate-spin" alt="React logo" />
-        </a>
+    <div style={{ 
+      display: 'flex', 
+      height: '100vh', 
+      width: '100vw', 
+      overflow: 'hidden',
+      backgroundColor: '#e9eef5',
+      margin: 0,
+      padding: 0,
+      fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+    }}>
+      <Sidebar isOpen={isSidebarOpen} />
+      
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        flexGrow: 1,
+        width: '100%',
+        overflow: 'hidden',
+        transition: 'margin 0.3s',
+        backgroundColor: '#e9eef5'
+      }}
+      className="md:ml-56"
+      >
+        <TopBar 
+          activeSection={activeSection} 
+          onSectionChange={setActiveSection}
+          onMenuToggle={() => setIsSidebarOpen(!isSidebarOpen)}
+        />
+        
+        <main style={{ 
+          flexGrow: 1, 
+          overflow: 'hidden', 
+          display: 'flex', 
+          flexDirection: 'column',
+          backgroundColor: '#e9eef5'
+        }}>
+          {renderContent()}
+        </main>
+
+        <footer style={{
+          backgroundColor: '#e9eef5',
+          color: '#6b7280',
+          fontSize: '0.78rem',
+          padding: '0.75rem 1.5rem',
+          borderTop: '1px solid #d6deea',
+          textAlign: 'right',
+          flexShrink: 0
+        }}>
+          SIGROOL CRM © 2026 - Gestão Integrada de Dados Profissionais
+        </footer>
       </div>
-      <h1 className="text-4xl font-bold text-center my-8">Vite + React</h1>
-      <div className="card bg-gray-800 p-8 rounded-lg shadow-lg max-w-md mx-auto">
-        <Button onClick={() => setCount((count) => count + 1)} className="w-full">
-          count is {count}
-        </Button>
-        <p className="mt-4 text-gray-300">
-          Edit <code className="bg-gray-700 px-1 rounded">src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs text-gray-500 mt-8">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+
+      {/* Overlay para fechar sidebar no mobile */}
+      {isSidebarOpen && (
+        <div 
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(0,0,0,0.5)',
+            zIndex: 1040
+          }}
+          className="md:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
