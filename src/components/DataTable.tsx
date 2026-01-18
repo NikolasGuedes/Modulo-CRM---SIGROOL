@@ -73,12 +73,12 @@ export function DataTable({
                 key={row.id}
                 className="bg-white hover:bg-[#f5f7fb] border-b border-[#e2e8f0]"
               >
-                <TableCell className="text-center bg-[#f5f7fa] font-semibold text-[#4a5562] border-r border-[#e2e8f0] px-3 py-3 align-middle">
+                <TableCell className="text-center bg-[#f5f7fa] font-semibold text-[#4a5562] border-r border-[#e2e8f0] px-4 py-3 align-middle">
                   {row.id}
                 </TableCell>
                 {columns.map((col) => (
-                  <TableCell key={col.key} className="border-r border-[#e2e8f0] px-3 py-3 align-middle">
-                    {editingId === row.id ? (
+                  <TableCell key={col.key} className="border-r border-[#e2e8f0] px-4 py-3 align-middle">
+                    {editingId === row.id && !renderCell ? (
                       <input
                         type="text"
                         value={String(editedData[col.key] || '')}
@@ -87,12 +87,21 @@ export function DataTable({
                       />
                     ) : (
                       <div className="min-h-[42px] flex items-center text-[#2f3640]">
-                        {renderCell ? renderCell(row, col.key) : row[col.key]}
+                        {renderCell ? renderCell(row, col.key) : (
+                          editingId === row.id ? (
+                            <input
+                              type="text"
+                              value={String(editedData[col.key] || '')}
+                              onChange={(e) => handleInputChange(col.key, e.target.value)}
+                              className="w-full rounded border border-[#cbd5e1] bg-white px-2 py-2 text-sm outline-none focus:border-[#5b9bd5] focus:ring-2 focus:ring-[#5b9bd5]/30"
+                            />
+                          ) : row[col.key]
+                        )}
                       </div>
                     )}
                   </TableCell>
                 ))}
-                <TableCell className="text-center px-3 py-2">
+                <TableCell className="text-center px-4 py-2">
                   <div className="flex justify-center gap-1">
                     {editingId === row.id ? (
                       <Button

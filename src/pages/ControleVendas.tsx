@@ -105,42 +105,29 @@ export function ControleVendas() {
         return '#718096';
       };
 
-      if (row.saved) {
-        return (
-          <span style={{ 
-            backgroundColor: getStatusColor(status), 
-            color: 'white', 
-            padding: '6px 14px', 
-            borderRadius: '5px', 
-            fontWeight: '600', 
-            fontSize: '12px', 
-            display: 'inline-block',
-            minWidth: '130px',
-            textAlign: 'center'
-          }}>
-            {status}
-          </span>
-        );
-      }
-
       return (
         <select
           value={status}
           onChange={(e) => handleStatusChange(row.id, e.target.value)}
+          disabled={row.saved}
           style={{
             width: '100%',
             minWidth: '150px',
             padding: '8px 12px',
             fontSize: '13px',
-            border: '2px solid #cbd5e1',
+            border: row.saved ? 'none' : '2px solid #cbd5e1',
             borderRadius: '6px',
-            backgroundColor: 'white',
-            cursor: 'pointer',
-            outline: 'none'
+            backgroundColor: row.saved ? getStatusColor(status) : 'white',
+            color: row.saved ? 'white' : '#333',
+            fontWeight: row.saved ? '600' : '400',
+            cursor: row.saved ? 'default' : 'pointer',
+            outline: 'none',
+            appearance: row.saved ? 'none' : 'auto',
+            textAlign: 'center'
           }}
         >
           <option value="">Selecione...</option>
-          <option value="Fechada">Fechada</option>
+          <option value="Fechada">Fechada - Ganhamos</option>
           <option value="Em negociação">Em negociação</option>
           <option value="Perdida">Perdida</option>
           <option value="Aguardando">Aguardando</option>
@@ -166,14 +153,21 @@ export function ControleVendas() {
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       <SubNav tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
       
-      <div style={{ padding: '20px', backgroundColor: '#e9eef5', flexGrow: 1, overflow: 'auto' }}>
-        <DataTable
-          columns={columns}
-          data={pipelineData}
-          onSave={handleSave}
-          onDelete={handleDelete}
-          renderCell={renderCell}
-        />
+      <div style={{ padding: '24px', backgroundColor: '#e9eef5', flexGrow: 1, overflow: 'auto' }}>
+        <div style={{ 
+          backgroundColor: 'white', 
+          borderRadius: '8px', 
+          padding: '20px',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+        }}>
+          <DataTable
+            columns={columns}
+            data={pipelineData}
+            onSave={handleSave}
+            onDelete={handleDelete}
+            renderCell={renderCell}
+          />
+        </div>
       </div>
     </div>
   );

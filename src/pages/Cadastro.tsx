@@ -110,35 +110,56 @@ export function Cadastro() {
       <SubNav tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
       
       {activeTab === 'clientes' && (
-        <div style={{ padding: '20px', backgroundColor: '#e9eef5', flexGrow: 1, overflow: 'auto' }}>
-          <DataTable
-            columns={columns}
-            data={clientesData}
-            onSave={handleSave}
-            onDelete={handleDelete}
-          />
+        <div style={{ padding: '24px', backgroundColor: '#e9eef5', flexGrow: 1, overflow: 'auto' }}>
+          <div style={{ 
+            backgroundColor: 'white', 
+            borderRadius: '8px', 
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          }}>
+            <DataTable
+              columns={columns}
+              data={clientesData}
+              onSave={handleSave}
+              onDelete={handleDelete}
+            />
+          </div>
         </div>
       )}
 
       {activeTab === 'vendedores' && (
-        <div style={{ padding: '20px', backgroundColor: '#e9eef5', flexGrow: 1, overflow: 'auto' }}>
-          <DataTable
-            columns={vendedoresColumns}
-            data={vendedoresData}
-            onSave={handleSaveVendedores}
-            onDelete={handleDelete}
-          />
+        <div style={{ padding: '24px', backgroundColor: '#e9eef5', flexGrow: 1, overflow: 'auto' }}>
+          <div style={{ 
+            backgroundColor: 'white', 
+            borderRadius: '8px', 
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          }}>
+            <DataTable
+              columns={vendedoresColumns}
+              data={vendedoresData}
+              onSave={handleSaveVendedores}
+              onDelete={handleDelete}
+            />
+          </div>
         </div>
       )}
 
       {activeTab === 'metas' && (
-        <div style={{ padding: '20px', backgroundColor: '#e9eef5', flexGrow: 1, overflow: 'auto' }}>
-          <DataTable
-            columns={metasColumns}
-            data={metasData}
-            onSave={handleSaveMetas}
-            onDelete={handleDelete}
-          />
+        <div style={{ padding: '24px', backgroundColor: '#e9eef5', flexGrow: 1, overflow: 'auto' }}>
+          <div style={{ 
+            backgroundColor: 'white', 
+            borderRadius: '8px', 
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          }}>
+            <DataTable
+              columns={metasColumns}
+              data={metasData}
+              onSave={handleSaveMetas}
+              onDelete={handleDelete}
+            />
+          </div>
         </div>
       )}
     </div>

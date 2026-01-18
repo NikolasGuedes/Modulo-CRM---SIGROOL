@@ -155,11 +155,15 @@ export function PremissasGerais() {
         className="md:grid-cols-2"
         >
           <div style={{ 
+            backgroundColor: 'white',
+            borderRadius: '8px',
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             display: 'flex', 
             flexDirection: 'column',
             gap: '12px'
           }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: '#2c3e50', padding: '0 4px', borderLeft: '4px solid #5b9bd5', paddingLeft: '12px' }}>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: '#2c3e50', padding: '0 4px', borderLeft: '4px solid #5b9bd5', paddingLeft: '12px', marginBottom: '8px' }}>
               Fatores de Segmentação
             </h3>
             <DataTable
@@ -171,11 +175,15 @@ export function PremissasGerais() {
           </div>
           
           <div style={{ 
+            backgroundColor: 'white',
+            borderRadius: '8px',
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             display: 'flex', 
             flexDirection: 'column',
             gap: '12px'
           }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: '#2c3e50', padding: '0 4px', borderLeft: '4px solid #48bb78', paddingLeft: '12px' }}>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: '#2c3e50', padding: '0 4px', borderLeft: '4px solid #48bb78', paddingLeft: '12px', marginBottom: '8px' }}>
               Etapas do Ciclo de Vendas
             </h3>
             <DataTable
@@ -189,9 +197,15 @@ export function PremissasGerais() {
       )}
 
       {activeTab === 'perfil' && (
-        <div style={{ overflow: 'auto', flexGrow: 1, backgroundColor: '#e9eef5' }}>
-          <div style={{ padding: '20px' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', marginBottom: '1rem', color: '#333' }}>
+        <div style={{ overflow: 'auto', flexGrow: 1, backgroundColor: '#e9eef5', padding: '24px' }}>
+          <div style={{ 
+            backgroundColor: 'white',
+            borderRadius: '8px',
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+            marginBottom: '24px'
+          }}>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', marginBottom: '16px', color: '#2c3e50', borderLeft: '4px solid #5b9bd5', paddingLeft: '12px' }}>
               Segmentação de Perfil
             </h3>
             <DataTable
@@ -207,8 +221,13 @@ export function PremissasGerais() {
               onDelete={handleDelete}
             />
           </div>
-          <div style={{ padding: '20px', paddingTop: '0' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', marginBottom: '1rem', color: '#333' }}>
+          <div style={{ 
+            backgroundColor: 'white',
+            borderRadius: '8px',
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          }}>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', marginBottom: '16px', color: '#2c3e50', borderLeft: '4px solid #48bb78', paddingLeft: '12px' }}>
               Perfil do Cliente
             </h3>
             <DataTable
@@ -225,24 +244,38 @@ export function PremissasGerais() {
       )}
 
       {activeTab === 'indicacoes' && (
-        <div style={{ padding: '20px', overflow: 'auto', flexGrow: 1, backgroundColor: '#e9eef5' }}>
-          <DataTable
-            columns={[{ key: 'canal', label: 'Canal de Indicação', width: '300px' }]}
-            data={indicacoesData}
-            onSave={handleSaveIndicacoes}
-            onDelete={handleDelete}
-          />
+        <div style={{ padding: '24px', overflow: 'auto', flexGrow: 1, backgroundColor: '#e9eef5' }}>
+          <div style={{ 
+            backgroundColor: 'white',
+            borderRadius: '8px',
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          }}>
+            <DataTable
+              columns={[{ key: 'canal', label: 'Canal de Indicação', width: '300px' }]}
+              data={indicacoesData}
+              onSave={handleSaveIndicacoes}
+              onDelete={handleDelete}
+            />
+          </div>
         </div>
       )}
 
       {activeTab === 'localizacao' && (
-        <div style={{ padding: '20px', overflow: 'auto', flexGrow: 1, backgroundColor: '#e9eef5' }}>
-          <DataTable
-            columns={[{ key: 'localidade', label: 'Localidade Cadastrada', width: '300px' }]}
-            data={localizacaoData}
-            onSave={handleSaveLocalizacao}
-            onDelete={handleDelete}
-          />
+        <div style={{ padding: '24px', overflow: 'auto', flexGrow: 1, backgroundColor: '#e9eef5' }}>
+          <div style={{ 
+            backgroundColor: 'white',
+            borderRadius: '8px',
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+          }}>
+            <DataTable
+              columns={[{ key: 'localidade', label: 'Localidade Cadastrada', width: '300px' }]}
+              data={localizacaoData}
+              onSave={handleSaveLocalizacao}
+              onDelete={handleDelete}
+            />
+          </div>
         </div>
       )}
 
@@ -259,11 +292,15 @@ export function PremissasGerais() {
         className="md:grid-cols-2"
         >
           <div style={{ 
+            backgroundColor: 'white',
+            borderRadius: '8px',
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             display: 'flex', 
             flexDirection: 'column',
             gap: '12px'
           }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: '#2c3e50', padding: '0 4px', borderLeft: '4px solid #5b9bd5', paddingLeft: '12px' }}>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: '#2c3e50', padding: '0 4px', borderLeft: '4px solid #5b9bd5', paddingLeft: '12px', marginBottom: '8px' }}>
               Fatores de Segmentação
             </h3>
             <DataTable
@@ -275,11 +312,15 @@ export function PremissasGerais() {
           </div>
           
           <div style={{ 
+            backgroundColor: 'white',
+            borderRadius: '8px',
+            padding: '20px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             display: 'flex', 
             flexDirection: 'column',
             gap: '12px'
           }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: '#2c3e50', padding: '0 4px', borderLeft: '4px solid #48bb78', paddingLeft: '12px' }}>
+            <h3 style={{ fontSize: '1.125rem', fontWeight: 'bold', color: '#2c3e50', padding: '0 4px', borderLeft: '4px solid #48bb78', paddingLeft: '12px', marginBottom: '8px' }}>
               Etapas do Ciclo de Vendas
             </h3>
             <DataTable
